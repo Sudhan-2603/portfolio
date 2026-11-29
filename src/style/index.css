@@ -1,0 +1,22 @@
+/* ==========================================================================
+   Main CSS Manifest
+   Aggregates modular section styles in cascade order
+   ========================================================================== */
+
+/* 1. Base Layer */
+@import './base/variables.css';
+@import './base/reset.css';
+@import './base/typography.css';
+
+/* 2. Layout Elements */
+@import './navbar/navbar.css';
+@import './footer/footer.css';
+
+/* 3. Portfolio Sections */
+@import './splash/splash.css';
+@import './hero/hero.css';
+@import './about/about.css';
+@import './featured-work/featured-work.css';
+@import './skills/skills.css';
+@import './certifications/certifications.css';
+@import './contact/contact.css';

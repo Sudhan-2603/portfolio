@@ -30,13 +30,13 @@ jobs:
         with:
           node-version: 20
           cache: 'npm'
-          cache-dependency-path: 'portfolio/package-lock.json'
+          cache-dependency-path: 'package-lock.json'
 
       - name: Install dependencies
-        run: npm --prefix portfolio ci
+        run: npm ci
 
       - name: Build project
-        run: npm --prefix portfolio run build
+        run: npm run build
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -44,7 +44,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'portfolio/dist'
+          path: 'dist'
 
       - name: Deploy to GitHub Pages
         id: deployment

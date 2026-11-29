@@ -1,0 +1,361 @@
+/* ==========================================================================
+   Skills Section - Opportunity Banner Layout with Glossy Squircle App Icons
+   ========================================================================== */
+
+.skills-section {
+  width: 100%;
+  position: relative;
+  background-color: #f7f8fa;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  color: #000000;
+  overflow: visible;
+  padding: 4.5rem 1.5rem 5.5rem;
+}
+
+.skills-wrapper {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* 1. Header style: — Skills — */
+.skills-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 3.5rem;
+}
+
+.skills-header-line {
+  height: 1.5px;
+  width: 60px;
+  background-color: #000000;
+  opacity: 0.75;
+}
+
+.skills-section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  color: #000000;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+/* 2. Container holding Left Text and Right Icons */
+.skills-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+}
+
+/* 3. Left Content Column: Header & Subtitle */
+.skills-content-col {
+  flex: 0 0 380px;
+  max-width: 420px;
+}
+
+.skills-main-title {
+  font-family: var(--font-sans);
+  font-size: clamp(2.3rem, 3.4vw, 3.1rem);
+  font-weight: 500;
+  color: #111827;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+  margin: 0 0 1.25rem 0;
+}
+
+.skills-main-subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  color: #6b7280;
+  line-height: 1.5;
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* 4. "Hire Now" Call to Action Button */
+.skills-hire-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.85rem;
+  padding: 0.82rem 2.1rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  transition: all var(--transition-fast, 0.25s ease);
+  user-select: none;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.skills-hire-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 16px 38px rgba(37, 99, 235, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 60%, #1e40af 100%);
+  color: #ffffff;
+}
+
+.skills-hire-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.skills-hire-btn svg {
+  stroke: #ffffff;
+  transition: transform var(--transition-fast, 0.2s ease);
+}
+
+.skills-hire-btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* 4. Right Column: Icons Grid */
+.skills-icons-grid {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.15rem;
+}
+
+/* 5. Squircle App-Icon Tile with Hover Tooltip */
+.skill-tile {
+  width: 70px;
+  height: 70px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.06),
+              0 4px 8px -2px rgba(0, 0, 0, 0.03),
+              inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+  position: relative;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.skill-tile svg,
+.skill-tile img {
+  width: 32px;
+  height: 32px;
+  display: block;
+  transform-origin: center center;
+  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Clockwise rotation on hover */
+.skill-tile:hover {
+  transform: translateY(-4px) scale(1.08);
+  border-color: rgba(0, 0, 0, 0.14);
+  box-shadow: 0 18px 36px -6px rgba(0, 0, 0, 0.12),
+              0 8px 14px -3px rgba(0, 0, 0, 0.06);
+  background: #ffffff;
+  z-index: 20;
+}
+
+.skill-tile:hover svg,
+.skill-tile:hover img {
+  transform: rotate(360deg);
+}
+
+/* 6. Hover Tooltip showing skill name */
+.skill-tile-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px) scale(0.92);
+  background: #0d1117;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.38rem 0.75rem;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0.22s;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  z-index: 50;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  letter-spacing: 0.01em;
+}
+
+.skill-tile-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 5px;
+  border-style: solid;
+  border-color: #0d1117 transparent transparent transparent;
+}
+
+.skill-tile:hover .skill-tile-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/* 7. Bounce Entry Animation */
+.skills-icons-grid.animate-entry .skill-tile {
+  animation: skillTileBounce 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--i, 0) * 0.038s + 0.05s);
+}
+
+@keyframes skillTileBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) translateY(35px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) translateY(-6px);
+  }
+  75% {
+    transform: scale(0.94) translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 960px) {
+  .skills-section {
+    padding: 3.5rem 1.25rem 4.5rem;
+  }
+
+  .skills-section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .skills-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 2.75rem;
+  }
+
+  .skills-content-col {
+    flex: none;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .skills-main-title {
+    text-align: center;
+    width: 100%;
+  }
+
+  .skills-main-subtitle {
+    text-align: center;
+    width: 100%;
+  }
+
+  .skills-hire-btn {
+    margin: 1.5rem auto 0;
+    align-self: center;
+  }
+
+  .skills-main-title br {
+    display: none;
+  }
+
+  .skills-icons-grid {
+    gap: 0.95rem;
+    justify-content: center;
+  }
+
+  .skill-tile {
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+  }
+
+  .skill-tile svg,
+  .skill-tile img {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .skills-section {
+    padding: 3rem 1rem 3.5rem;
+  }
+
+  .skills-section-header {
+    margin-bottom: 2rem;
+    gap: 0.85rem;
+  }
+
+  .skills-header-line {
+    width: 40px;
+  }
+
+  .skills-container {
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .skills-content-col {
+    align-items: center;
+    text-align: center;
+  }
+
+  .skills-main-title {
+    font-size: 2rem;
+    text-align: center;
+  }
+
+  .skills-main-subtitle {
+    font-size: 0.98rem;
+    text-align: center;
+  }
+
+  .skills-hire-btn {
+    margin: 1.35rem auto 0;
+    align-self: center;
+  }
+
+  .skills-icons-grid {
+    gap: 0.75rem;
+    justify-content: center;
+  }
+
+  .skill-tile {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+  }
+
+  .skill-tile svg,
+  .skill-tile img {
+    width: 25px;
+    height: 25px;
+  }
+}
